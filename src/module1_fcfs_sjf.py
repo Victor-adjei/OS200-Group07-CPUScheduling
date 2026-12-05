@@ -1,6 +1,6 @@
 """Module 1: FCFS and SJF / SRTF.
 
-Owner: Member A  (put your real name here)
+Owner: Member A  (Yeboah Victor Adjei)
 
 Each function takes a list of Process and returns a Schedule (see process.py).
 """
