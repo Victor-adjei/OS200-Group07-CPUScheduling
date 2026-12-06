@@ -24,6 +24,7 @@ Shared work: loader.py (A), metrics.py and compare.py (B), visual.py and this RE
 CSV with columns `pid,arrival,burst,priority` (lower priority number = higher priority). JSON with the same keys also works.
 
 ## Design decisions (fill these in as you decide them)
+- FCFS: processes with equal arrival times keep their original input order (stable sort).
 - Tie-breaking rule (SJF/SRTF, Priority):
 - Round Robin: where a newly arrived process is queued relative to a preempted one:
 - Aging rule:
