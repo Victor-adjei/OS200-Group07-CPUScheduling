@@ -1,18 +1,32 @@
 """Module 1: FCFS and SJF / SRTF.
 
-Owner: Member A  (put your real name here)
+Owner: Member A  (Yeboah Victor Adjei)
 
 Each function takes a list of Process and returns a Schedule (see process.py).
 """
 from typing import List
 
-from process import Process, Schedule
+from process import Process, Schedule, Segment
 
 
 def fcfs(processes: List[Process]) -> Schedule:
-    """First-Come First-Served: run in order of arrival, no preemption.
-    TODO: handle idle gaps when no process has arrived yet."""
-    raise NotImplementedError
+    """First-Come First-Served: run in order of arrival, no preemption."""
+    # 1. Sort the processes by arrival time; stable sorting keeps input order for ties.
+    # 2. Keep one variable, `time`, for the current clock. Start it at 0.
+    # 3. For each process in order:
+    #      - it can't start before it has arrived, so start = max(time, arrival)
+    #      - it runs for its burst, so end = start + burst
+    #      - record Segment(pid, start, end)
+    #      - move the clock: time = end
+    # 4. Return the list of segments.
+    time = 0
+    segments = []
+    for process in sorted(processes, key=lambda process: process.arrival):
+        start = max(time, process.arrival)
+        end = start + process.burst
+        segments.append(Segment(process.pid, start, end))
+        time = end
+    return segments
 
 
 def sjf(processes: List[Process]) -> Schedule:
