@@ -16,7 +16,7 @@ import pytest
 
 from loader import load_processes
 from metrics import compute_metrics
-from module1_fcfs_sjf import fcfs
+from module1_fcfs_sjf import fcfs, sjf
 from process import Process, Segment
 
 DATA = os.path.join(os.path.dirname(__file__), "..", "data")
@@ -44,3 +44,32 @@ def test_fcfs_basic_csv():
     m = compute_metrics(procs, schedule)
     assert m["avg_waiting"] == 8.75
     assert m["avg_turnaround"] == 15.25
+
+
+def test_sjf_basic_csv():
+    # Hand-worked: P1 0-8, P2 8-12, P4 12-17, P3 17-26
+    procs = load_processes(os.path.join(DATA, "basic.csv"))
+    schedule = sjf(procs)
+    assert schedule == [
+        Segment("P1", 0, 8),
+        Segment("P2", 8, 12),
+        Segment("P4", 12, 17),
+        Segment("P3", 17, 26),
+    ]
+    m = compute_metrics(procs, schedule)
+    assert m["avg_waiting"] == 7.75
+    assert m["avg_turnaround"] == 14.25
+
+
+def test_sjf_tie_break_earlier_arrival_first():
+    # Rule: smallest burst wins; on a tie, the earlier arrival goes first.
+    # At time 4, P2 and P3 both have burst 2, and P2 arrived earlier.
+    procs = [Process("P1", 0, 4), Process("P3", 2, 2), Process("P2", 1, 2)]
+    schedule = sjf(procs)
+    assert schedule == [Segment("P1", 0, 4), Segment("P2", 4, 6), Segment("P3", 6, 8)]
+
+
+def test_sjf_idle_gap():
+    procs = [Process("P1", 0, 2), Process("P2", 5, 3)]
+    schedule = sjf(procs)
+    assert schedule == [Segment("P1", 0, 2), Segment("P2", 5, 8)]
