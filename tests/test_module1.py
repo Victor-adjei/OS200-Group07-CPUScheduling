@@ -16,7 +16,7 @@ import pytest
 
 from loader import load_processes
 from metrics import compute_metrics
-from module1_fcfs_sjf import fcfs, sjf
+from module1_fcfs_sjf import fcfs, sjf, srtf
 from process import Process, Segment
 
 DATA = os.path.join(os.path.dirname(__file__), "..", "data")
@@ -72,4 +72,33 @@ def test_sjf_tie_break_earlier_arrival_first():
 def test_sjf_idle_gap():
     procs = [Process("P1", 0, 2), Process("P2", 5, 3)]
     schedule = sjf(procs)
+    assert schedule == [Segment("P1", 0, 2), Segment("P2", 5, 8)]
+
+
+def test_srtf_basic_csv():
+    # Hand-worked: P1 0-1, P2 1-5, P4 5-10, P1 10-17, P3 17-26
+    procs = load_processes(os.path.join(DATA, "basic.csv"))
+    schedule = srtf(procs)
+    assert schedule == [
+        Segment("P1", 0, 1),
+        Segment("P2", 1, 5),
+        Segment("P4", 5, 10),
+        Segment("P1", 10, 17),
+        Segment("P3", 17, 26),
+    ]
+    m = compute_metrics(procs, schedule)
+    assert m["avg_waiting"] == 6.5
+    assert m["avg_turnaround"] == 13.0
+
+
+def test_srtf_tie_does_not_preempt():
+    # At time 1, P1 has 3 left and P2 (burst 3) arrives: a tie, so P1 keeps running.
+    procs = [Process("P1", 0, 4), Process("P2", 1, 3)]
+    schedule = srtf(procs)
+    assert schedule == [Segment("P1", 0, 4), Segment("P2", 4, 7)]
+
+
+def test_srtf_idle_gap():
+    procs = [Process("P1", 0, 2), Process("P2", 5, 3)]
+    schedule = srtf(procs)
     assert schedule == [Segment("P1", 0, 2), Segment("P2", 5, 8)]
