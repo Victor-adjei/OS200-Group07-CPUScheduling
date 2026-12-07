@@ -30,9 +30,30 @@ def fcfs(processes: List[Process]) -> Schedule:
 
 
 def sjf(processes: List[Process]) -> Schedule:
-    """Shortest Job First (non-preemptive): when CPU is free, pick the arrived
-    process with the smallest burst. TODO: decide and document your tie-break rule."""
-    raise NotImplementedError
+    """Shortest Job First (non-preemptive).
+    Tie-break: smallest burst, then earliest arrival, then input order."""
+    waiting = list(processes)   # processes that have not run yet (a copy, so the input is untouched)
+    time = 0                    # the CPU clock
+    schedule = []
+
+    while waiting:
+        # Which waiting processes have already arrived by now?
+        arrived = [p for p in waiting if p.arrival <= time]
+
+        if not arrived:
+            # CPU is idle: jump the clock to the next arrival and look again
+            time = min(p.arrival for p in waiting)
+            continue
+
+        # Pick the shortest burst; ties go to the earlier arrival
+        chosen = min(arrived, key=lambda p: (p.burst, p.arrival))
+
+        end = time + chosen.burst
+        schedule.append(Segment(chosen.pid, time, end))
+        time = end              # it runs to completion (no preemption)
+        waiting.remove(chosen)
+
+    return schedule
 
 
 def srtf(processes: List[Process]) -> Schedule:
