@@ -58,5 +58,34 @@ def sjf(processes: List[Process]) -> Schedule:
 
 def srtf(processes: List[Process]) -> Schedule:
     """Shortest Remaining Time First (preemptive SJF).
-    TODO: merge consecutive segments of the same pid so the Gantt chart stays clean."""
-    raise NotImplementedError
+    Tie-break: smallest remaining time, then earliest arrival.
+    A tie never interrupts the running process."""
+    remaining = {p.pid: p.burst for p in processes}
+    time = 0
+    schedule = []
+
+    while any(remaining.values()):
+        ready = [
+            p for p in processes
+            if p.arrival <= time and remaining[p.pid] > 0
+        ]
+
+        if not ready:
+            time = min(p.arrival for p in processes if remaining[p.pid] > 0)
+            continue
+
+        chosen = min(
+            ready,
+            key=lambda p: (remaining[p.pid], p.arrival),
+        )
+
+        if schedule and schedule[-1].pid == chosen.pid and schedule[-1].end == time:
+            previous = schedule[-1]
+            schedule[-1] = Segment(previous.pid, previous.start, time + 1)
+        else:
+            schedule.append(Segment(chosen.pid, time, time + 1))
+
+        remaining[chosen.pid] -= 1
+        time += 1
+
+    return schedule
