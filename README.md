@@ -24,10 +24,10 @@ Shared work: loader.py (A), metrics.py and compare.py (B), visual.py and this RE
 CSV with columns `pid,arrival,burst,priority` (lower priority number = higher priority). JSON with the same keys also works.
 
 ## Design decisions (fill these in as you decide them)
-- Tie-breaking rule (SJF/SRTF, Priority): shortest remaining time first (SRTF) preempts shorter jobs, and ties are broken by higher priority (lower number)
-- Round Robin: where a newly arrived process is queued relative to a preempted one: newly arrived processes are added to the end of the ready queue, after the currently running process
-- Aging rule: priority is increased (numerically decreased) by 1 for every 5 time units a process spends waiting in the ready queue
-- MLFQ rules (queues, quanta, promotion/demotion, boost): 3 queues by default with quanta 2, 4, and 8 units; all arrivals enter queue 0, FIFO processes are selected within a level, using a full quantum demotes to the next level, the lowest queue is FCFS, and an optional periodic boost returns unfinished processes to queue 0.
+- Tie-breaking rule (SJF/SRTF, Priority):
+- Round Robin: where a newly arrived process is queued relative to a preempted one:
+- Aging rule:
+- MLFQ rules (queues, quanta, promotion/demotion, boost):
 
 ## Test data
 - `basic.csv`: mixed arrivals
