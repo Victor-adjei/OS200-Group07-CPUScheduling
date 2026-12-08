@@ -24,8 +24,9 @@ Shared work: loader.py (A), metrics.py and compare.py (B), visual.py and this RE
 CSV with columns `pid,arrival,burst,priority` (lower priority number = higher priority). JSON with the same keys also works.
 
 ## Design decisions (fill these in as you decide them)
-- FCFS: processes with equal arrival times keep their original input order (stable sort).
-- Tie-breaking rule (SJF/SRTF, Priority):
+- FCFS: processes are sorted by arrival; equal arrivals keep their input order. If the CPU is idle, the clock jumps to the next arrival, so idle time appears as a gap in the schedule.
+- SJF (non-preemptive): picks the smallest burst among arrived processes; ties go to the earlier arrival, then input order.
+- SRTF (preemptive): picks the smallest remaining time among arrived processes; a tie never interrupts the running process (the earlier arrival wins). Consecutive slices of the same process are merged into one segment.
 - Round Robin: where a newly arrived process is queued relative to a preempted one:
 - Aging rule:
 - MLFQ rules (queues, quanta, promotion/demotion, boost):
