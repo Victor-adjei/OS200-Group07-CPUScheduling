@@ -102,3 +102,12 @@ def test_srtf_idle_gap():
     procs = [Process("P1", 0, 2), Process("P2", 5, 3)]
     schedule = srtf(procs)
     assert schedule == [Segment("P1", 0, 2), Segment("P2", 5, 8)]
+
+
+def test_srtf_multiple_preemptions():
+    procs = load_processes(os.path.join(DATA, "preemption_chain.csv"))
+    assert srtf(procs) == [
+        Segment("P1", 0, 1), Segment("P2", 1, 2), Segment("P3", 2, 3),
+        Segment("P4", 3, 5), Segment("P3", 5, 8), Segment("P2", 8, 13),
+        Segment("P1", 13, 20),
+    ]
