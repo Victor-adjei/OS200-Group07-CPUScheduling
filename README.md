@@ -5,9 +5,9 @@ CPU scheduling simulator for Operating Systems (Valley View University, Fall 202
 ## Who built what
 | Member | GitHub | Module |
 |---|---|---|
-| (Member A full name) | @username | Module 1: FCFS, SJF / SRTF |
-| (Member B full name) | @username | Module 2: Round Robin, Priority with aging |
-| (Member C full name) | @username | Module 3: MLFQ, context-switch cost |
+| (Yeboah Victor Adjei) | @Victor-adjei | Module 1: FCFS, SJF / SRTF |
+| (Tetteh Obenewaah Dede Faustina) | @Faustina-Obenewah | Module 2: Round Robin, Priority with aging |
+| (Elijah Nii Nortey Dowuona) | @assurance05op | Module 3: MLFQ, context-switch cost |
 
 Shared work: loader.py (A), metrics.py and compare.py (B), visual.py and this README (C), main.py (all).
 
