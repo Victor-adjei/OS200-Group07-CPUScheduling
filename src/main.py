@@ -9,6 +9,7 @@ from loader import load_processes
 from module1_fcfs_sjf import fcfs, sjf, srtf
 from module2_rr_priority import priority, round_robin
 from module3_mlfq import mlfq, with_context_switch_cost  # noqa: F401  (use for the CS-cost run)
+from visual import show_gantt
 
 
 def main():
@@ -36,7 +37,18 @@ def main():
         print_table(results)
     except NotImplementedError:
         print("Implemented so far:", ", ".join(results))
-    # TODO: call show_gantt for each result, and add interactive parameter changes.
+    for name, result in results.items():
+        schedule = result["schedule"]
+        if args.cs_cost > 0:
+            schedule = with_context_switch_cost(schedule, args.cs_cost)
+            name = f"{name} (CS cost={args.cs_cost})"
+        metrics = result["metrics"]
+        averages = (
+            metrics["avg_waiting"],
+            metrics["avg_turnaround"],
+            metrics["avg_response"],
+        )
+        show_gantt(name, schedule, averages)
 
 
 if __name__ == "__main__":
