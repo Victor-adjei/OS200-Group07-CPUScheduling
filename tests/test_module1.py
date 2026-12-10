@@ -106,8 +106,26 @@ def test_srtf_idle_gap():
 
 def test_srtf_multiple_preemptions():
     procs = load_processes(os.path.join(DATA, "preemption_chain.csv"))
-    assert srtf(procs) == [
+    schedule = srtf(procs)
+    assert schedule == [
         Segment("P1", 0, 1), Segment("P2", 1, 2), Segment("P3", 2, 3),
         Segment("P4", 3, 5), Segment("P3", 5, 8), Segment("P2", 8, 13),
         Segment("P1", 13, 20),
     ]
+    m = compute_metrics(procs, schedule)
+    assert m["avg_waiting"] == 5.0
+    assert m["avg_turnaround"] == 10.0
+
+
+def test_srtf_edge_case_csv():
+    # Idle gap at the start, short jobs interrupt the long P1, and at time 30
+    # P5 ties with P1's remaining time (1), so P1 is not interrupted.
+    procs = load_processes(os.path.join(DATA, "edge_case.csv"))
+    schedule = srtf(procs)
+    assert schedule == [
+        Segment("P1", 5, 6), Segment("P2", 6, 8), Segment("P3", 8, 10),
+        Segment("P4", 10, 12), Segment("P1", 12, 31), Segment("P5", 31, 32),
+    ]
+    m = compute_metrics(procs, schedule)
+    assert m["avg_waiting"] == 2.0
+    assert m["avg_turnaround"] == pytest.approx(7.4)
