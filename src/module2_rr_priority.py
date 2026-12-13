@@ -1,6 +1,7 @@
 ﻿"""Module 2: Round Robin and Priority with aging.
 
 Owner: Tetteh Obenewaah Dede Faustina (227IT01001417)
+Email: faustinaobenewaah@gmail.com
 """
 from collections import deque
 from typing import List, Optional
