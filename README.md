@@ -30,7 +30,10 @@ CSV with columns `pid,arrival,burst,priority` (lower priority number = higher pr
 - Round Robin: where a newly arrived process is queued relative to a preempted one:
 - Aging rule:
 - MLFQ rules (queues, quanta, promotion/demotion, boost):
-
+git add README.md
+git commit -m "merge main into module1-fcfs-sjf"
+python -m pytest tests/
+git push
 ## Test data
 - `basic.csv`: mixed arrivals
 - `same_arrival.csv`: all arrive at time 0
